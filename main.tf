@@ -7,10 +7,10 @@ module "batch_account" {
   version  = "0.2.0"
   for_each = var.batch_accounts
 
-  name                                    = each.value.name
+  name                                    = local.batch_accounts_names[each.key]
   location                                = var.location
   resource_group_name                     = var.resource_group_name
-  tags                                    = coalesce(each.value.tags, var.tags)
+  tags                                    = local.batch_accounts_tags[each.key]
   enable_telemetry                        = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   network_profile                         = each.value.network_profile
   role_assignments                        = each.value.role_assignments
